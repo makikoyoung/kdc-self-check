@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>결제 전 자가진단 | 내일배움카드 · K-디지털 크레딧(KDC)</title>
+<meta name="description" content="KDC(K-디지털 기초역량훈련) 온라인 강의 결제 전, 국민내일배움카드 발급 자격과 K-디지털 크레딧 사용 가능 여부를 1분 만에 확인하세요.">
+<meta property="og:title" content="결제 전 1분 자가진단 — 내일배움카드 · KDC 크레딧">
+<meta property="og:description" content="카드 발급 자격, 크레딧 잔액·유효기간, 예상 자부담금까지 한 번에 확인">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#fff; --ink:#111827; --sub:#4b5563; --muted:#9ca3af; --line:#e5e7eb;
+    --brand:#2f5bea; --brand-weak:#eef2ff;
+    --ok:#059669; --ok-bg:#ecfdf5; --warn:#b45309; --warn-bg:#fffbeb; --bad:#dc2626; --bad-bg:#fef2f2;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  body.embed{background:transparent}
+  .wrap{max-width:680px;margin:0 auto;padding:32px 20px 64px}
+  body.embed .wrap{padding:8px 4px 16px}
+  header .eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--brand);background:var(--brand-weak);padding:4px 10px;border-radius:999px}
+  header h1{font-size:26px;line-height:1.35;margin:12px 0 8px;letter-spacing:-.02em}
+  header p{margin:0;color:var(--sub);font-size:15px}
+  body.embed header h1{font-size:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px;box-shadow:0 1px 2px rgba(17,24,39,.04)}
+  .progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:20px}
+  .progress > i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s ease}
+  .step-meta{font-size:13px;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between}
+  .q-title{font-size:19px;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+  .q-help{font-size:14px;color:var(--sub);margin:0 0 18px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:#c7d2fe;background:#fafbff}
+  .opt:focus-visible{outline:3px solid #c7d2fe;outline-offset:2px}
+  .opt.sel{border-color:var(--brand);background:var(--brand-weak)}
+  .opt .dot{flex:0 0 18px;height:18px;margin-top:2px;border-radius:50%;border:2px solid #cbd5e1}
+  .opt.sel .dot{border-color:var(--brand);box-shadow:inset 0 0 0 4px #fff;background:var(--brand)}
+  .opt small{display:block;color:var(--sub);font-size:13px;margin-top:2px}
+  .field{display:flex;align-items:center;gap:8px}
+  .field input{flex:1;min-width:0;font:inherit;font-size:18px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px}
+  .field input:focus{outline:none;border-color:var(--brand)}
+  .field span{color:var(--sub)}
+  .err{color:var(--bad);font-size:13px;margin-top:8px;min-height:1em}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+  .btn{font:inherit;font-size:15px;font-weight:700;padding:12px 18px;border-radius:12px;border:0;cursor:pointer}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:disabled{background:#c7d2fe;cursor:not-allowed}
+  .btn-ghost{background:transparent;color:var(--sub)}
+  .btn-ghost:hover{color:var(--ink)}
+  .btn-block{width:100%;display:block;text-align:center;text-decoration:none}
+  /* result */
+  .verdict{border-radius:var(--radius);padding:22px 22px 20px;margin-bottom:16px}
+  .verdict.ok{background:var(--ok-bg);border:1px solid #a7f3d0}
+  .verdict.warn{background:var(--warn-bg);border:1px solid #fde68a}
+  .verdict.bad{background:var(--bad-bg);border:1px solid #fecaca}
+  .verdict .badge{font-size:13px;font-weight:800;letter-spacing:.02em}
+  .verdict.ok .badge{color:var(--ok)} .verdict.warn .badge{color:var(--warn)} .verdict.bad .badge{color:var(--bad)}
+  .verdict h2{margin:6px 0 4px;font-size:21px;letter-spacing:-.01em}
+  .verdict p{margin:0;color:var(--sub);font-size:15px}
+  .sec{margin-top:22px}
+  .sec h3{font-size:15px;margin:0 0 10px}
+  .items{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .items li{display:flex;gap:10px;font-size:14.5px;padding:12px 14px;border-radius:12px;background:#f9fafb;border:1px solid var(--line)}
+  .items li .ic{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;margin-top:1px}
+  .ic.ok{background:var(--ok)} .ic.warn{background:#f59e0b} .ic.bad{background:var(--bad)} .ic.todo{background:var(--brand)}
+  .items li b{display:block;margin-bottom:1px}
+  .items li span.d{color:var(--sub)}
+  .money{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .money > div{background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .money .k{font-size:13px;color:var(--sub)}
+  .money .v{font-size:20px;font-weight:800;letter-spacing:-.01em}
+  .money .v.hl{color:var(--brand)}
+  .fine{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .actions{display:grid;gap:10px;margin-top:22px}
+  a{color:var(--brand)}
+  details.info{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:4px 20px}
+  details.info summary{cursor:pointer;font-weight:700;padding:14px 0;font-size:15px}
+  details.info .body{padding-bottom:16px;font-size:14px;color:var(--sub)}
+  details.info table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 12px}
+  details.info th,details.info td{border-top:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+  details.info th{color:var(--ink);white-space:nowrap;width:30%}
+  details.info ul{padding-left:18px;margin:6px 0}
+  .disclaimer{font-size:12.5px;color:var(--muted);margin-top:20px;text-align:center}
+  @media (max-width:480px){ header h1{font-size:22px} .card{padding:20px 16px} .money{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">결제 전 1분 자가진단</span>
+    <h1>이 강의, 내일배움카드와 KDC 크레딧으로 들을 수 있을까요?</h1>
+    <p>카드 발급 자격부터 크레딧 잔액·유효기간, 예상 자부담금까지 질문 몇 개로 확인해 보세요.</p>
+  </header>
+
+  <main id="app" class="card" aria-live="polite"></main>
+
+  <details class="info" id="rules">
+    <summary>자가진단 기준 한눈에 보기 (2026년 기준 조사 결과)</summary>
+    <div class="body">
+      <table>
+        <tr><th>KDC란</th><td>K-디지털 기초역량훈련(K-디지털 크레딧). 국민내일배움카드 발급자에게 디지털 기초 온라인 과정용 전용 크레딧을 추가로 주는 고용노동부 사업입니다.</td></tr>
+        <tr><th>대상</th><td>국민내일배움카드 발급자(발급 예정자 포함)면 구직자·재직자 구분 없이 신청할 수 있습니다. 2021년에는 청년·중장년 구직자로 연령 제한이 있었지만, 2026년 모집 공고는 대부분 "카드 발급자 누구나"로 안내합니다.</td></tr>
+        <tr><th>크레딧</th><td>카드 기본 한도(5년 300~500만원)와 별도로 50만원. 최초 사용일부터 1년 동안 유효합니다.</td></tr>
+        <tr><th>자부담</th><td>수강료의 10%(정부 90% 지원). 수료하면 자부담을 돌려주던 환급제는 2025년 1월 1일부로 폐지됐습니다.</td></tr>
+        <tr><th>수료 기준</th><td>진도율 80% 이상(과정에 따라 프로젝트·과제 제출 필수). 미수료나 중도포기 시 크레딧이 차감되고 패널티가 부과될 수 있습니다.</td></tr>
+        <tr><th>신청</th><td>① 고용24에서 카드 발급 → ② 교육기관 사이트에서 과정 신청과 자부담 결제 → ③ 고용24에서 같은 과정 수강신청 → ④ 승인 후 개강일부터 학습</td></tr>
+      </table>
+      <b>국민내일배움카드 발급이 제한되는 경우</b>
+      <ul>
+        <li>만 75세 이상이거나 만 15세 미만</li>
+        <li>재직 중인 공무원, 사립학교 교직원(직업군인 포함)</li>
+        <li>대규모기업 근로자 중 월 임금 300만원 이상이면서 만 45세 미만(둘 다 해당할 때만)</li>
+        <li>특수형태근로종사자 중 월 소득 500만원 이상</li>
+        <li>자영업자 중 사업 기간 1년 미만이거나 연 매출 4억원 이상</li>
+        <li>법인 대표·비영리단체 대표 중 월 소득 300만원 이상(법인 대표는 사업 기간 1년 미만도 제한)</li>
+        <li>졸업까지 수업연한이 2년 이상 남은 대학(원)생, 고등학교 1~2학년</li>
+        <li>생계급여 수급자(조건부수급자·조건부과 유예자는 가능)</li>
+        <li>다른 부처나 지자체에서 같은 훈련비를 지원받는 경우, 부정수급으로 지원이 제한된 기간</li>
+      </ul>
+      <b>참고한 자료</b>
+      <ul>
+        <li><a href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24(공식)</a> · 고용노동부 고객상담센터 ☎ 1350</li>
+        <li><a href="https://www.moel.go.kr/local/busandongbu/news/notice/noticeView.do?bbs_seq=20210800056" target="_blank" rel="noopener">고용노동부 K-디지털 크레딧 안내 공지</a></li>
+        <li><a href="https://issuebrief.net/hrd-card-eligibility-guide/" target="_blank" rel="noopener">국민내일배움카드 제외 대상 총정리</a></li>
+        <li><a href="https://winspec.co.kr/community/lecture/130805293" target="_blank" rel="noopener">KDC 2026 수강 가이드</a> · <a href="https://winspec.co.kr/community/freeboard/131159774" target="_blank" rel="noopener">국비지원 교육 2026 정리</a></li>
+        <li><a href="https://m.hrd.wowpass.com/Wanaeca/Apply/Kdigital" target="_blank" rel="noopener">교육기관 KDC 신청 안내</a> · <a href="https://cse.snu.ac.kr/community/notice/25048" target="_blank" rel="noopener">2026년 KDC 교육생 모집 공고</a></li>
+      </ul>
+    </div>
+  </details>
+
+  <p class="disclaimer">이 결과는 공개 자료를 바탕으로 한 참고용 진단이며 법적 효력이 없습니다. 최종 자격은 고용24 또는 고용노동부 고객상담센터(☎ 1350)에서 확인하세요. 기준일: 2026년 11월</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var params = new URLSearchParams(location.search);
+  if (params.get("embed") === "1") document.body.classList.add("embed");
+  var COURSE_NAME = params.get("course") || "";
+  var PRICE_PARAM = parseInt(params.get("price"), 10);
+  var NEXT_URL = params.get("next") || "";   // 결제 페이지 URL (선택)
+  var CREDIT_TOTAL = 500000, SELF_RATE = 0.1;
+  var WORK24 = "https://www.work24.go.kr";
+
+  var won = function(n){ return Math.round(n).toLocaleString("ko-KR") + "원"; };
+  var A = {}; // answers
+
+  // ---- 질문 정의 ----
+  // show(A) → 노출 여부, type: choice | number
+  var Q = [
+    { id:"card", title:"국민내일배움카드를 가지고 계신가요?",
+      help:"KDC 크레딧은 내일배움카드에 추가로 들어가는 전용 크레딧이라, 카드가 꼭 있어야 합니다.",
+      opts:[
+        {v:"has", t:"네, 유효기간이 남은 카드가 있어요"},
+        {v:"pending", t:"발급 신청 후 승인을 기다리는 중이에요"},
+        {v:"expired", t:"예전에 받았지만 유효기간(5년)이 끝났어요"},
+        {v:"none", t:"없어요 / 잘 모르겠어요"}
+      ]},
+    // --- 발급 자격 (카드 없음·만료) ---
+    { id:"age", type:"number", unit:"세", title:"만 나이를 입력해 주세요.", help:"카드 발급은 만 15세 이상 만 75세 미만만 가능하고, 일부 기준은 나이에 따라 달라져요.",
+      show:function(a){ return a.card==="none"||a.card==="expired"; }, min:1, max:120 },
+    { id:"job", title:"현재 상황에 가장 가까운 것을 골라 주세요.",
+      show:function(a){ return a.card==="none"||a.card==="expired"; },
+      opts:[
+        {v:"seeker", t:"구직 중이거나 일하고 있지 않아요", s:"실업자, 취업 준비생, 전업주부 등"},
+        {v:"employee", t:"회사에 다니고 있어요", s:"정규직, 계약직, 파트타임, 일용직 포함"},
+        {v:"self", t:"자영업자(개인사업자)예요"},
+        {v:"ceo", t:"법인 대표 또는 비영리단체 대표예요"},
+        {v:"freelance", t:"특수형태근로종사자·프리랜서예요", s:"보험설계사, 배달·대리기사, 방문강사 등"},
+        {v:"public", t:"공무원, 사립학교 교직원, 직업군인이에요"},
+        {v:"student", t:"학생이에요"}
+      ]},
+    { id:"bigco", title:"다니는 회사가 대규모기업(대기업)인가요?",
+      help:"우선지원대상기업(중소기업 등)이 아닌 대규모기업 기준이에요.",
+      show:function(a){ return isApplicant(a) && a.job==="employee" && a.age<45; },
+      opts:[{v:"no", t:"아니요, 중소·중견기업이에요"},{v:"yes", t:"네, 대기업이에요"},{v:"unknown", t:"잘 모르겠어요"}]},
+    { id:"wage300", title:"월 임금(세전)이 300만원 이상인가요?",
+      show:function(a){ return isApplicant(a) && a.job==="employee" && a.age<45 && a.bigco!=="no"; },
+      opts:[{v:"no", t:"300만원 미만이에요"},{v:"yes", t:"300만원 이상이에요"}]},
+    { id:"selfYear", title:"사업을 시작한 지 1년이 넘었나요?",
+      show:function(a){ return isApplicant(a) && (a.job==="self"||a.job==="ceo"); },
+      opts:[{v:"yes", t:"네, 1년 이상이에요"},{v:"no", t:"아니요, 1년 미만이에요"}]},
+    { id:"selfSales", title:"연 매출이 4억원 이상인가요?",
+      show:function(a){ return isApplicant(a) && a.job==="self" && a.selfYear==="yes"; },
+      opts:[{v:"no", t:"4억원 미만이에요"},{v:"yes", t:"4억원 이상이에요"}]},
+    { id:"ceoIncome", title:"대표로서 받는 월 소득이 300만원 이상인가요?",
+      show:function(a){ return isApplicant(a) && a.job==="ceo" && a.selfYear==="yes"; },
+      opts:[{v:"no", t:"300만원 미만이에요"},{v:"yes", t:"300만원 이상이에요"}]},
+    { id:"flIncome", title:"월 소득이 500만원 이상인가요?",
+      show:function(a){ return isApplicant(a) && a.job==="freelance"; },
+      opts:[{v:"no", t:"500만원 미만이에요"},{v:"yes", t:"500만원 이상이에요"}]},
+    { id:"school", title:"어떤 학교에 다니고 있나요?",
+      show:function(a){ return isApplicant(a) && a.job==="student"; },
+      opts:[
+        {v:"hs12", t:"고등학교 1~2학년"},
+        {v:"hs3", t:"고등학교 3학년"},
+        {v:"uniFar", t:"대학·대학원, 졸업까지 2년 이상 남았어요"},
+        {v:"uniNear", t:"대학·대학원, 졸업까지 2년 미만 남았어요", s:"졸업 예정자, 2년제 대학 재학생 등"},
+        {v:"leave", t:"휴학 중이에요"}
+      ]},
+    { id:"welfare", title:"생계급여를 받고 계신가요?",
+      help:"조건부수급자이거나 조건부과 유예자라면 '아니요'를 골라 주세요.",
+      show:function(a){ return isApplicant(a); },
+      opts:[{v:"no", t:"아니요"},{v:"yes", t:"네, 생계급여 수급자예요"}]},
+    { id:"fraud", title:"훈련비 부정수급으로 지원이 제한된 적이 있나요?",
+      help:"제한 기간 중이거나 부정수급액을 아직 반환하지 않았다면 발급이 안 돼요.",
+      show:function(a){ return isApplicant(a); },
+      opts:[{v:"no", t:"없어요"},{v:"yes", t:"현재 제한 중이에요"}]},
+    // --- KDC 크레딧 ---
+    { id:"kdc", title:"K-디지털 크레딧(KDC)을 써 본 적이 있나요?",
+      help:"크레딧 50만원은 처음 쓴 날부터 1년 동안만 유효해요. 고용24 '카드 사용내역 조회'에서 확인할 수 있어요.",
+      show:function(a){ return !blocked(a); },
+      opts:[
+        {v:"never", t:"처음이에요 (써 본 적 없어요)"},
+        {v:"active", t:"써 봤고, 처음 쓴 지 1년이 안 됐어요"},
+        {v:"over", t:"처음 쓴 지 1년이 지났어요"},
+        {v:"unknown", t:"잘 모르겠어요"}
+      ]},
+    { id:"balance", type:"number", unit:"원", title:"남은 KDC 크레딧 잔액은 얼마인가요?",
+      help:"고용24 > 마이페이지 > 카드 사용내역에서 확인할 수 있어요. 모르면 0을 입력하세요.",
+      show:function(a){ return !blocked(a) && a.kdc==="active"; }, min:0, max:CREDIT_TOTAL },
+    { id:"price", type:"number", unit:"원", title:"수강하려는 과정의 수강료(정가)를 입력해 주세요.",
+      help:"예상 자부담금(10%)과 크레딧 차감액을 계산해 드릴게요.",
+      show:function(a){ return !blocked(a) && !(a.kdc==="over") && !(PRICE_PARAM>0); }, min:1000, max:10000000 },
+    { id:"other", title:"이 과정의 수강료를 회사나 다른 기관에서 따로 지원받나요?",
+      help:"다른 부처·지자체 등에서 같은 훈련비를 지원받으면 중복 지원이 안 돼요.",
+      show:function(a){ return !blocked(a); },
+      opts:[{v:"no", t:"아니요, 따로 지원받지 않아요"},{v:"yes", t:"네, 다른 곳에서도 지원받아요"},{v:"unknown", t:"잘 모르겠어요"}]},
+    { id:"penalty", title:"최근 국비 과정을 중도에 포기하거나 수료하지 못한 적이 있나요?",
+      show:function(a){ return !blocked(a); },
+      opts:[{v:"no", t:"없어요"},{v:"yes", t:"있어요"}]},
+    { id:"commit", title:"개강 후 진도율 80% 이상과 과제·프로젝트 제출까지 할 수 있나요?",
+      help:"KDC 수료 기준이에요. 못 채우면 크레딧이 차감되고 다음 수강이 제한될 수 있어요.",
+      show:function(a){ return !blocked(a); },
+      opts:[{v:"yes", t:"네, 학습 시간을 낼 수 있어요"},{v:"maybe", t:"자신은 없어요"}]},
+    { id:"account", title:"고용24 회원가입과 본인인증을 마쳤나요?",
+      help:"교육기관 결제와 별도로 고용24에서도 같은 과정에 수강신청해야 승인돼요.",
+      show:function(a){ return !blocked(a); },
+      opts:[{v:"yes", t:"네, 했어요"},{v:"no", t:"아직 안 했어요"}]}
+  ];
+
+  function isApplicant(a){ return a.card==="none"||a.card==="expired"; }
+
+  // 발급 자격 판정 → 차단 사유 목록
+  function issueBlocks(a){
+    var r = [];
+    if (!isApplicant(a)) return r;
+    if (a.age!=null && a.age<15) r.push(["만 15세 미만", "국민내일배움카드는 만 15세 이상부터 발급받을 수 있어요."]);
+    if (a.age!=null && a.age>=75) r.push(["만 75세 이상", "만 75세 이상은 국민내일배움카드 발급 대상에서 제외돼요."]);
+    if (a.job==="public") r.push(["공무원·사립학교 교직원", "재직 중인 공무원, 사립학교 교직원, 직업군인은 발급 대상에서 제외돼요. 퇴직하면 발급받을 수 있어요."]);
+    if (a.job==="employee" && a.bigco==="yes" && a.wage300==="yes") r.push(["대기업·월 300만원 이상·만 45세 미만", "세 조건을 모두 충족하면 발급이 제한돼요. 만 45세가 되거나 이직하면 다시 확인해 보세요."]);
+    if ((a.job==="self"||a.job==="ceo") && a.selfYear==="no") r.push(["사업 기간 1년 미만", "자영업자·법인 대표는 사업 기간 1년 이상부터 발급받을 수 있어요."]);
+    if (a.job==="self" && a.selfSales==="yes") r.push(["연 매출 4억원 이상 자영업자", "연 매출 4억원 이상 자영업자는 발급 대상에서 제외돼요."]);
+    if (a.job==="ceo" && a.ceoIncome==="yes") r.push(["월 소득 300만원 이상 대표", "월 소득 300만원 이상인 법인·비영리단체 대표는 제외돼요."]);
+    if (a.job==="freelance" && a.flIncome==="yes") r.push(["월 소득 500만원 이상 특수형태근로종사자", "월 소득 500만원 이상이면 발급 대상에서 제외돼요."]);
+    if (a.job==="student" && a.school==="hs12") r.push(["고등학교 1~2학년", "고등학교 3학년부터 발급받을 수 있어요."]);
+    if (a.job==="student" && a.school==="uniFar") r.push(["졸업까지 2년 이상 남은 재학생", "졸업까지 수업연한이 2년 미만 남은 시점부터 발급받을 수 있어요."]);
+    if (a.welfare==="yes") r.push(["생계급여 수급자", "생계급여 수급자는 제외돼요(조건부수급자·조건부과 유예자는 가능). 고용센터에 문의해 보세요."]);
+    if (a.fraud==="yes") r.push(["부정수급 지원 제한 기간", "제한 기간이 끝나고 부정수급액을 반환한 뒤에 다시 신청할 수 있어요."]);
+    return r;
+  }
+  function blocked(a){ return issueBlocks(a).length>0; }
+  // 이전으로 돌아가 답을 바꾼 경우, 더 이상 보이지 않는 질문의 답은 지운다
+  function prune(){
+    for (var pass=0; pass<3; pass++){
+      Q.forEach(function(q){ if (q.show && !q.show(A) && A.hasOwnProperty(q.id)) delete A[q.id]; });
+    }
+  }
+
+  // ---- 화면 흐름 ----
+  var idx = 0, history = [];
+  var app = document.getElementById("app");
+
+  function visible(){ return Q.filter(function(q){ return !q.show || q.show(A); }); }
+
+  function render(){
+    var list = visible();
+    if (idx >= list.length) return renderResult();
+    var q = list[idx];
+    var pct = Math.round(idx / list.length * 100);
+    var html = '<div class="step-meta"><span>질문 '+(idx+1)+' / '+list.length+'</span><span>'+pct+'%</span></div>'+
+      '<div class="progress"><i style="width:'+pct+'%"></i></div>'+
+      '<h2 class="q-title" id="qt">'+q.title+'</h2>'+(q.help?'<p class="q-help">'+q.help+'</p>':'');
+    if (q.type==="number"){
+      var cur = A[q.id]!=null ? A[q.id] : "";
+      html += '<div class="field"><input id="num" type="text" inputmode="numeric" autocomplete="off" aria-labelledby="qt" value="'+(cur===""?"":Number(cur).toLocaleString("ko-KR"))+'"><span>'+q.unit+'</span></div><div class="err" id="err"></div>';
+    } else {
+      html += '<div class="opts" role="radiogroup" aria-labelledby="qt">';
+      q.opts.forEach(function(o){
+        var sel = A[q.id]===o.v;
+        html += '<button type="button" class="opt'+(sel?' sel':'')+'" role="radio" aria-checked="'+sel+'" data-v="'+o.v+'"><span class="dot"></span><span>'+o.t+(o.s?'<small>'+o.s+'</small>':'')+'</span></button>';
+      });
+      html += '</div>';
+    }
+    html += '<div class="nav"><button type="button" class="btn btn-ghost" id="back"'+(idx===0?' style="visibility:hidden"':'')+'>← 이전</button>'+
+      '<button type="button" class="btn btn-primary" id="next"'+(A[q.id]==null?' disabled':'')+'>'+(idx===list.length-1?'결과 보기':'다음')+'</button></div>';
+    app.innerHTML = html;
+
+    document.getElementById("back").onclick = function(){ if (idx>0){ idx--; render(); } };
+    var next = document.getElementById("next");
+    if (q.type==="number"){
+      var inp = document.getElementById("num"), err = document.getElementById("err");
+      var read = function(){
+        var n = parseInt(inp.value.replace(/[^0-9]/g,""),10);
+        if (isNaN(n)){ A[q.id]=null; next.disabled=true; err.textContent=""; return; }
+        if (n<q.min || n>q.max){ A[q.id]=null; next.disabled=true; err.textContent = q.min.toLocaleString("ko-KR")+' ~ '+q.max.toLocaleString("ko-KR")+q.unit+' 사이로 입력해 주세요.'; return; }
+        A[q.id]=n; next.disabled=false; err.textContent="";
+      };
+      inp.addEventListener("input", function(){
+        var raw = inp.value.replace(/[^0-9]/g,"");
+        if (q.unit==="원" && raw) inp.value = Number(raw).toLocaleString("ko-KR"); else inp.value = raw;
+        read();
+      });
+      inp.addEventListener("keydown", function(e){ if (e.key==="Enter" && !next.disabled) go(); });
+      read();
+      setTimeout(function(){ inp.focus(); }, 0);
+    } else {
+      app.querySelectorAll(".opt").forEach(function(b){
+        b.onclick = function(){
+          A[q.id] = b.getAttribute("data-v");
+          app.querySelectorAll(".opt").forEach(function(x){ x.classList.remove("sel"); x.setAttribute("aria-checked","false"); });
+          b.classList.add("sel"); b.setAttribute("aria-checked","true");
+          next.disabled = false;
+          setTimeout(go, 160); // 선택 즉시 다음으로
+        };
+      });
+    }
+    next.onclick = go;
+    function go(){
+      prune();
+      // 자격 미달이 확정되면 바로 결과로
+      if (blocked(A)) { idx = visible().length; return render(); }
+      idx++; render();
+    }
+  }
+
+  function li(kind, title, desc){
+    var mark = {ok:"✓", warn:"!", bad:"✕", todo:"→"}[kind];
+    return '<li><span class="ic '+kind+'">'+mark+'</span><span><b>'+title+'</b><span class="d">'+desc+'</span></span></li>';
+  }
+
+  function renderResult(){
+    var a = A, blocks = issueBlocks(a), warns = [], oks = [], todos = [];
+    var price = PRICE_PARAM>0 ? PRICE_PARAM : a.price;
+
+    if (blocks.length){
+      var h = '<div class="verdict bad"><span class="badge">지금은 결제하지 마세요</span><h2>국민내일배움카드 발급이 어려워 보여요</h2>'+
+        '<p>아래 사유 때문에 지금은 카드를 발급받기 어렵고, 카드가 없으면 KDC 크레딧도 쓸 수 없어요.</p></div>'+
+        '<div class="sec"><h3>발급 제한 사유</h3><ul class="items">'+blocks.map(function(b){ return li("bad", b[0], b[1]); }).join("")+'</ul></div>'+
+        '<div class="sec"><h3>이렇게 해 보세요</h3><ul class="items">'+
+        li("todo","상황이 바뀌면 다시 진단하기","나이, 재직 상태, 소득이 바뀌면 자격이 달라질 수 있어요.")+
+        li("todo","고용24·1350에 확인하기","예외 사례가 있을 수 있어요. 고용노동부 고객상담센터(☎ 1350)나 가까운 고용센터에 문의하세요.")+
+        '</ul></div>';
+      return finish(h, "bad");
+    }
+
+    // 카드 상태
+    if (a.card==="has") oks.push(["국민내일배움카드 보유","유효기간이 남은 카드가 있어요."]);
+    if (a.card==="pending") warns.push(["카드 발급 승인 대기 중","발급 예정자도 교육기관에 신청할 수는 있지만, 고용24 수강신청과 승인은 카드가 나온 뒤에 가능해요. 발급까지 보통 1~3주 걸리니 개강일을 확인하세요."]);
+    if (isApplicant(a)){
+      oks.push(["카드 발급 자격 충족(예상)","입력한 정보로는 발급 제외 사유가 없어요."]);
+      todos.push(["국민내일배움카드 먼저 발급받기", a.card==="expired" ? "유효기간이 끝난 카드는 고용24에서 재발급 신청하면 돼요. 신청부터 카드 수령까지 최대 3주 정도 걸려요." : "고용24 > 국민내일배움카드 > 발급 신청. 신청부터 카드 수령까지 최대 3주 정도 걸려요. 구직자는 구직등록을 먼저 해야 해요."]);
+      if (a.job==="employee" && a.bigco==="unknown") warns.push(["회사 규모 확인 필요","대기업 재직 중이고 월 임금이 300만원 이상이면 만 45세 미만은 발급이 제한돼요. 인사팀에 회사 규모를 확인해 보세요."]);
+      if (a.job==="student" && a.school==="leave") warns.push(["휴학생은 남은 수업연한 확인 필요","졸업까지 수업연한이 2년 이상 남았다면 휴학 중이어도 발급이 제한될 수 있어요."]);
+    }
+
+    // KDC 크레딧
+    var credit = null; // 사용 가능 잔액
+    if (a.kdc==="never"){ credit = CREDIT_TOTAL; oks.push(["KDC 크레딧 50만원 사용 가능","처음 쓰면 결제일부터 1년 동안 50만원 크레딧을 쓸 수 있어요."]); }
+    if (a.kdc==="active"){ credit = a.balance||0;
+      if (credit>0) oks.push(["KDC 크레딧 잔액 "+won(credit),"처음 쓴 날부터 1년이 지나기 전에 사용하세요."]);
+      else blocks.push(["KDC 크레딧 잔액 없음","크레딧을 다 썼다면 이 과정은 KDC로 결제할 수 없어요. 일반 내일배움카드 과정을 찾아보세요."]); }
+    if (a.kdc==="over") blocks.push(["KDC 크레딧 유효기간(1년) 만료","크레딧은 처음 쓴 날부터 1년이 지나면 소멸돼요. 남은 잔액이 있어도 KDC 과정 결제에 쓸 수 없어요."]);
+    if (a.kdc==="unknown"){ warns.push(["KDC 사용 이력 확인 필요","고용24 > 마이페이지 > 카드 사용내역에서 KDC 잔액과 유효기간을 먼저 확인하세요."]); }
+
+    // 금액
+    var money = "";
+    if (price>0 && a.kdc!=="over"){
+      var self = Math.round(price*SELF_RATE), gov = price - self;
+      money = '<div class="sec"><h3>예상 결제 금액'+(COURSE_NAME?' · '+escapeHtml(COURSE_NAME):'')+'</h3><div class="money">'+
+        '<div><div class="k">수강료(정가)</div><div class="v">'+won(price)+'</div></div>'+
+        '<div><div class="k">내가 결제할 자부담금(10%)</div><div class="v hl">'+won(self)+'</div></div>'+
+        '<div><div class="k">크레딧 차감 예상액(정부 지원 90%)</div><div class="v">'+won(gov)+'</div></div>'+
+        '<div><div class="k">결제 후 남는 크레딧(예상)</div><div class="v">'+(credit!=null?won(Math.max(credit-gov,0)):"확인 필요")+'</div></div>'+
+        '</div><p class="fine">2025년 1월 1일부로 수료 시 자부담 환급제가 폐지됐어요. 자부담금은 수료해도 돌려받지 못해요. 실제 차감 방식은 기관과 고용24 표기를 따르세요.</p></div>';
+      if (credit!=null && credit>0 && gov>credit) warns.push(["크레딧 잔액이 부족해요","정부 지원분 "+won(gov)+"이 남은 크레딧 "+won(credit)+"보다 많아요. 부족한 금액 처리 방식은 결제 전에 교육기관에 꼭 문의하세요."]);
+    }
+
+    // 기타
+    if (a.other==="yes") blocks.push(["다른 기관 훈련비 중복 지원","같은 과정을 다른 부처·지자체 등에서 지원받으면 내일배움카드나 KDC 지원을 함께 받을 수 없어요."]);
+    if (a.other==="unknown") warns.push(["중복 지원 여부 확인","회사나 지자체 지원을 함께 받으면 국비 지원이 제한될 수 있어요."]);
+    if (a.other==="no") oks.push(["중복 지원 없음","다른 기관의 훈련비 지원과 겹치지 않아요."]);
+    if (a.penalty==="yes") warns.push(["중도포기·미수료 패널티 확인","이전 과정의 중도포기나 미수료로 일정 기간 수강이 제한되거나 크레딧이 차감됐을 수 있어요. 고용24에서 확인하세요."]);
+    if (a.commit==="maybe") warns.push(["수료 기준을 채우기 어려울 수 있어요","진도율 80% 이상과 과제 제출을 못 하면 미수료가 되고 크레딧이 차감돼요. 승인 후에는 취소할 수 없으니 학습 일정을 먼저 계획하세요."]);
+    if (a.commit==="yes") oks.push(["수료 계획 있음","진도율 80% 이상과 과제 제출이 수료 기준이에요."]);
+    if (a.account==="no") todos.push(["고용24 회원가입·본인인증","교육기관 결제만으로는 수강이 확정되지 않아요. 고용24에서도 같은 과정에 수강신청해야 해요."]);
+
+    todos.push(["교육기관에서 과정 신청 + 자부담 결제","이 페이지의 결제하기 버튼으로 자부담금을 결제하세요."]);
+    todos.push(["고용24에서 같은 과정 수강신청","모집 마감 전에 고용24 > 훈련과정 검색에서 같은 과정을 신청하세요. 승인되면 개강일부터 학습할 수 있어요."]);
+
+    var level = blocks.length ? "bad" : (warns.length ? "warn" : "ok");
+    var head = {
+      ok:  ['바로 결제해도 좋아요','KDC 크레딧으로 수강할 수 있어 보여요','아래 순서대로 신청하면 돼요.'],
+      warn:['확인하고 결제하세요','수강은 가능해 보이지만 확인할 점이 있어요','노란 항목을 먼저 확인하면 결제 후 취소나 미승인을 막을 수 있어요.'],
+      bad: ['지금은 결제하지 마세요','KDC 크레딧으로 결제하기 어려워요','아래 사유를 확인해 주세요.']
+    }[level];
+    if (level!=="bad" && isApplicant(a)) head[1] = "카드만 발급받으면 KDC로 수강할 수 있어 보여요";
+
+    var html = '<div class="verdict '+level+'"><span class="badge">'+head[0]+'</span><h2>'+head[1]+'</h2><p>'+head[2]+'</p></div>';
+    if (blocks.length) html += '<div class="sec"><h3>결제 전 막히는 부분</h3><ul class="items">'+blocks.map(function(b){return li("bad",b[0],b[1]);}).join("")+'</ul></div>';
+    if (warns.length) html += '<div class="sec"><h3>확인이 필요한 부분</h3><ul class="items">'+warns.map(function(b){return li("warn",b[0],b[1]);}).join("")+'</ul></div>';
+    html += money;
+    if (oks.length) html += '<div class="sec"><h3>충족한 조건</h3><ul class="items">'+oks.map(function(b){return li("ok",b[0],b[1]);}).join("")+'</ul></div>';
+    if (level!=="bad") html += '<div class="sec"><h3>신청 순서</h3><ul class="items">'+todos.map(function(b,i){return li("todo",(i+1)+". "+b[0],b[1]);}).join("")+'</ul></div>';
+    finish(html, level);
+  }
+
+  function finish(html, level){
+    var actions = '<div class="actions">';
+    if (level!=="bad" && NEXT_URL && /^https?:\/\//.test(NEXT_URL)) actions += '<a class="btn btn-primary btn-block" href="'+escapeHtml(NEXT_URL)+'" target="_top">결제하러 가기</a>';
+    if (isApplicant(A) || A.kdc==="unknown" || A.kdc==="active") actions += '<a class="btn btn-primary btn-block" style="'+(level!=="bad"&&NEXT_URL?'background:#fff;color:var(--brand);border:1.5px solid var(--brand)':'')+'" href="'+WORK24+'" target="_blank" rel="noopener">고용24 바로가기</a>';
+    actions += '<button type="button" class="btn btn-ghost" id="restart">처음부터 다시 진단하기</button></div>';
+    app.innerHTML = html + actions;
+    document.getElementById("restart").onclick = function(){ A = {}; idx = 0; render(); };
+    if (!document.body.classList.contains("embed")) app.scrollIntoView({behavior:"smooth", block:"start"});
+    postHeight();
+  }
+
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  // iframe 임베드 시 부모 페이지에 높이 전달
+  function postHeight(){ try{ parent.postMessage({type:"kdc-self-check:height", height:document.documentElement.scrollHeight}, "*"); }catch(e){} }
+  new MutationObserver(postHeight).observe(document.body, {subtree:true, childList:true, attributes:true});
+  window.addEventListener("resize", postHeight);
+
+  render();
+})();
+</script>
+</body>
+</html>
